@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0e1a; --bg2:#121730; --card:#171d3a; --card2:#1d2547;
-    --accent:#ff3d5a; --accent2:#35c4ff; --gold:#ffd257;
+    --bg:#070a14; --bg2:#0d1226; --card:#121a33; --card2:#1a2342;
+    --accent:#ff9e2c; --accent2:#4cc9f0; --gold:#ffd257;
     --text:#eef1ff; --muted:#9aa3c7; --line:rgba(255,255,255,.08);
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -17,9 +17,14 @@
   body{background:var(--bg);color:var(--text);font-family:'Kanit',sans-serif;line-height:1.7;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     background:
-      radial-gradient(700px 400px at 85% -5%, rgba(53,196,255,.14), transparent 60%),
-      radial-gradient(800px 500px at -10% 20%, rgba(255,61,90,.12), transparent 60%),
-      radial-gradient(600px 600px at 50% 110%, rgba(255,210,87,.08), transparent 60%);}
+      radial-gradient(700px 420px at 88% -5%, rgba(76,201,240,.13), transparent 60%),
+      radial-gradient(820px 520px at -10% 18%, rgba(255,158,44,.13), transparent 60%),
+      radial-gradient(640px 640px at 50% 112%, rgba(255,210,87,.07), transparent 60%);}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);}
   a{color:var(--accent2);text-decoration:none}
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
 
@@ -32,12 +37,17 @@
   nav ul a:hover{color:#fff}
   @media(max-width:760px){nav ul{display:none}}
 
-  header.hero{padding:96px 0 70px;text-align:center;position:relative}
+  header.hero{padding:84px 0 72px;position:relative}
+  .hero-flex{display:grid;grid-template-columns:1.25fr .9fr;gap:44px;align-items:center;text-align:left}
+  .hero-art{position:relative;display:flex;justify-content:center}
+  .hero-art svg{width:100%;max-width:420px;height:auto;filter:drop-shadow(0 24px 60px rgba(255,158,44,.18))}
+  @media(max-width:860px){.hero-flex{grid-template-columns:1fr;text-align:center}.hero-art{order:-1}.hero-art svg{max-width:280px}}
   .hero h1{font-size:clamp(2rem,5.4vw,3.6rem);font-weight:800;line-height:1.2}
   .hero h1 .th{background:linear-gradient(90deg,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero h1 .en{font-family:'Orbitron',sans-serif;display:block;font-size:clamp(.9rem,2.4vw,1.3rem);letter-spacing:4px;color:var(--accent2);margin-top:10px}
-  .hero p{color:var(--muted);max-width:720px;margin:22px auto 0;font-size:1.05rem}
-  .badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .hero p{color:var(--muted);max-width:640px;margin:22px 0 0;font-size:1.05rem}
+  .badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:flex-start}
+  @media(max-width:860px){.hero p{margin-left:auto;margin-right:auto}.badges{justify-content:center}}
   .badges span{border:1px solid var(--line);background:var(--card);padding:8px 18px;border-radius:999px;font-size:.9rem;color:var(--muted)}
   .badges b{color:var(--gold);font-weight:600}
 
@@ -49,14 +59,14 @@
 
   .grid{display:grid;gap:18px}
   .grid.pilots{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-  .card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:22px;transition:.25s;position:relative;overflow:hidden}
-  .card:hover{transform:translateY(-4px);border-color:rgba(53,196,255,.4);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-top:2px solid rgba(255,158,44,.55);border-radius:16px;padding:22px;transition:.25s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,158,44,.5);border-top-color:var(--accent);box-shadow:0 16px 38px rgba(0,0,0,.5)}
   .card h3{font-size:1.15rem;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .card h3 .jp{font-size:.8rem;color:var(--accent2);font-weight:400}
   .card .sub{color:var(--gold);font-size:.88rem;margin:2px 0 10px}
   .card p{color:var(--muted);font-size:.93rem}
   .tag{display:inline-block;background:rgba(53,196,255,.12);color:var(--accent2);border:1px solid rgba(53,196,255,.3);border-radius:6px;padding:1px 9px;font-size:.78rem;margin:2px 4px 2px 0}
-  .tag.red{background:rgba(255,61,90,.12);color:#ff7d92;border-color:rgba(255,61,90,.35)}
+  .tag.red{background:rgba(255,158,44,.14);color:#ffc37a;border-color:rgba(255,158,44,.4)}
   .tag.gold{background:rgba(255,210,87,.1);color:var(--gold);border-color:rgba(255,210,87,.3)}
   .card .label{font-size:.78rem;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin:12px 0 4px;font-family:'Orbitron',sans-serif}
 
@@ -69,16 +79,17 @@
   td .muted{color:var(--muted)}
 
   .top15{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-  .rank-card{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:18px;transition:.25s}
-  .rank-card:hover{border-color:rgba(255,210,87,.45);transform:translateY(-3px)}
+  .rank-card{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-left:3px solid rgba(76,201,240,.5);border-radius:14px;padding:18px;transition:.25s}
+  .rank-card:hover{border-color:rgba(255,158,44,.5);border-left-color:var(--accent);transform:translateY(-3px)}
   .rank-num{font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.9rem;line-height:1;min-width:52px;text-align:center;padding:8px 0;border-radius:10px;background:var(--card2);color:var(--accent2)}
-  .rank-card:nth-child(-n+3) .rank-num{background:linear-gradient(160deg,rgba(255,210,87,.25),rgba(255,61,90,.2));color:var(--gold)}
+  .rank-card:nth-child(-n+3) .rank-num{background:linear-gradient(160deg,rgba(255,158,44,.3),rgba(255,210,87,.15));color:var(--gold)}
   .rank-card h3{font-size:1.05rem;font-weight:600}
   .rank-card .series{color:var(--accent2);font-size:.8rem}
   .rank-card p{color:var(--muted);font-size:.88rem;margin-top:4px}
 
   .spirit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-  .spirit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .spirit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;transition:.2s}
+  .spirit:hover{border-color:rgba(255,158,44,.4);transform:translateY(-2px)}
   .spirit b{font-size:1.05rem}
   .spirit .cost{float:right;color:var(--gold);font-size:.85rem}
   .spirit p{color:var(--muted);font-size:.86rem;margin-top:6px}
@@ -106,14 +117,50 @@
 
 <header class="hero">
   <div class="wrap">
-    <h1>คู่มือ <span class="th">Super Robot Wars 30</span>
-      <span class="en">PILOT &amp; ROBOT REFERENCE GUIDE</span></h1>
-    <p>รวมนักบินที่ควรฝึก, คำสั่งจิต (Spirit) ที่ต้องอัพก่อน และอันดับ 15 หุ่นยนต์ยอดนิยมประจำเกม — เขียนจากมุมมองผู้เล่น สำหรับใช้อ้างอิงระหว่างวางแผนรบ</p>
-    <div class="badges">
-      <span>🎮 <b>แพลตฟอร์ม:</b> PS4 / Switch / PC</span>
-      <span>📅 <b>วางจำหน่าย:</b> 2021</span>
-      <span>🤖 <b>ยูนิตในเกม:</b> 200+ ตัว</span>
-      <span>⭐ <b>ครบรอบ 30 ปี</b> ซูเปอร์โรบอตวอร์ส</span>
+    <div class="hero-flex">
+      <div>
+        <h1>คู่มือ <span class="th">Super Robot Wars 30</span>
+          <span class="en">PILOT &amp; ROBOT REFERENCE GUIDE</span></h1>
+        <p>รวมนักบินที่ควรฝึก, คำสั่งจิต (Spirit) ที่ต้องอัพก่อน และอันดับ 15 หุ่นยนต์ยอดนิยมประจำเกม — เขียนจากมุมมองผู้เล่น สำหรับใช้อ้างอิงระหว่างวางแผนรบ</p>
+        <div class="badges">
+          <span>🎮 <b>แพลตฟอร์ม:</b> PS4 / Switch / PC</span>
+          <span>📅 <b>วางจำหน่าย:</b> 2021</span>
+          <span>🤖 <b>ยูนิตในเกม:</b> 200+ ตัว</span>
+          <span>⭐ <b>ครบรอบ 30 ปี</b> ซูเปอร์โรบอตวอร์ส</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mecha emblem">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9e2c"/><stop offset="1" stop-color="#ff5e3a"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1a2342"/><stop offset="1" stop-color="#0d1226"/>
+            </linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4cc9f0"/><stop offset="1" stop-color="#2a7fb8"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(255,158,44,.25)" stroke-width="1.5" stroke-dasharray="4 7"/>
+          <circle cx="200" cy="200" r="140" fill="none" stroke="rgba(76,201,240,.18)" stroke-width="1"/>
+          <polygon points="200,52 330,120 330,280 200,348 70,280 70,120" fill="url(#g2)" stroke="rgba(255,158,44,.6)" stroke-width="2"/>
+          <polygon points="200,86 300,138 300,262 200,314 100,262 100,138" fill="none" stroke="rgba(76,201,240,.35)" stroke-width="1.5"/>
+          <polygon points="200,120 268,152 268,236 200,272 132,236 132,152" fill="#0a0f1e" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+          <rect x="146" y="168" width="108" height="14" rx="3" fill="url(#g3)" opacity=".9"/>
+          <rect x="158" y="196" width="84" height="10" rx="3" fill="url(#g1)"/>
+          <rect x="170" y="218" width="60" height="8" rx="3" fill="rgba(255,210,87,.85)"/>
+          <polygon points="200,120 232,136 200,152 168,136" fill="url(#g1)"/>
+          <polygon points="70,120 40,96 52,140" fill="rgba(255,158,44,.7)"/>
+          <polygon points="330,120 360,96 348,140" fill="rgba(255,158,44,.7)"/>
+          <polygon points="200,348 176,322 224,322" fill="rgba(76,201,240,.6)"/>
+          <circle cx="200" cy="200" r="6" fill="#ffd257"/>
+          <g stroke="rgba(255,158,44,.5)" stroke-width="2">
+            <line x1="200" y1="20" x2="200" y2="40"/><line x1="200" y1="360" x2="200" y2="380"/>
+            <line x1="20" y1="200" x2="40" y2="200"/><line x1="360" y1="200" x2="380" y2="200"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
 </header>
@@ -132,7 +179,7 @@
         <div class="sub">จับคู่กับ ไฮนู กันดั้ม (Hi-ν Gundam)</div>
         <p>นิวไทป์ที่เก่งที่สุดในเกม ฟันเนลยิงได้หลายครั้งต่อเทิร์น เหมาะกับยูนิตยิงไกล</p>
         <div class="label">คำสั่งจิตที่ใช้</div>
-        <span class="tag red">魂</span><span class="tag red">覚醒</span><span class="tag">加速</span><span class="tag">必中</span>
+        <span class="tag red">Soul</span><span class="tag red">Awakening</span><span class="tag">Accelerate</span><span class="tag">Sure Hit</span>
         <div class="label">สกิลที่ควรอัพ</div>
         <span class="tag gold">ลด MP คำสั่งจิต</span><span class="tag gold">底力</span><span class="tag gold">เสริมความเสียหาย</span>
       </div>
@@ -141,16 +188,16 @@
         <div class="sub">จับคู่กับ นู กันดั้ม / ซาซาบี้</div>
         <p>ความเร็วสูงและแข็งแกร่งดีเยี่ยม เหมาะเป็นแนวหน้ารับศึกกลางแมพ</p>
         <div class="label">คำสั่งจิตที่ใช้</div>
-        <span class="tag red">熱血</span><span class="tag red">魂</span><span class="tag">加速</span><span class="tag">不屈</span>
+        <span class="tag red">Valor</span><span class="tag red">Soul</span><span class="tag">Accelerate</span><span class="tag">Iron Will</span>
         <div class="label">สกิลที่ควรอัพ</div>
-        <span class="tag gold">เพิ่มประสิทธิภาพ 热血/魂</span><span class="tag gold">เสริมความเสียหาย</span><span class="tag gold">หลบหลีก</span>
+        <span class="tag gold">เพิ่มประสิทธิภาพ Valor/Soul</span><span class="tag gold">เสริมความเสียหาย</span><span class="tag gold">หลบหลีก</span>
       </div>
       <div class="card">
         <h3>โคจิ คาบูโตะ <span class="jp">兜甲児</span></h3>
         <div class="sub">จับคู่กับ มาซิงเกอร์ Z / มาซิงไคเซอร์</div>
         <p>ตัวละครเอกที่แกร่งมาก มีสกิล底力สูง เมื่อ HP เหลือน้อยยิ่งยิงแรง เหมาะกับการรบยาวต่อเนื่อง</p>
         <div class="label">คำสั่งจิตที่ใช้</div>
-        <span class="tag red">熱血</span><span class="tag red">魂</span><span class="tag">不屈</span><span class="tag">鉄壁</span>
+        <span class="tag red">Valor</span><span class="tag red">Soul</span><span class="tag">Iron Will</span><span class="tag">Fortress</span>
         <div class="label">สกิลที่ควรอัพ</div>
         <span class="tag gold">底力</span><span class="tag gold">คืน MP เมื่อโจมตี</span><span class="tag gold">เสริมความเสียหาย</span>
       </div>
@@ -159,25 +206,25 @@
         <div class="sub">จับคู่กับ ชินเก็ตเตอร์โรโบ</div>
         <p>เก็ตเตอร์ดราก้อนยิงได้ไกลและแรง ควรฝึกให้ถึงสกิล必殺ระดับท้าย ๆ</p>
         <div class="label">คำสั่งจิตที่ใช้</div>
-        <span class="tag red">魂</span><span class="tag red">覚醒</span><span class="tag">加速</span><span class="tag">必中</span>
+        <span class="tag red">Soul</span><span class="tag red">Awakening</span><span class="tag">Accelerate</span><span class="tag">Sure Hit</span>
         <div class="label">สกิลที่ควรอัพ</div>
         <span class="tag gold">เสริม必殺</span><span class="tag gold">ลด MP คำสั่งจิต</span><span class="tag gold">底力</span>
       </div>
       <div class="card">
         <h3>ชินจิ อิคาริ <span class="jp">碇シンジ</span></h3>
         <div class="sub">จับคู่กับ EVA Unit-01</div>
-        <p>EVA มี AT Field ป้องกันสูงมาก ควรใช้ 覚醒 + 魂 คู่กับการโจมตีระยะประชิด</p>
+        <p>EVA มี AT Field ป้องกันสูงมาก ควรใช้ Awakening + Soul คู่กับการโจมตีระยะประชิด</p>
         <div class="label">คำสั่งจิตที่ใช้</div>
-        <span class="tag red">覚醒</span><span class="tag red">魂</span><span class="tag">熱血</span><span class="tag">鉄壁</span>
+        <span class="tag red">Awakening</span><span class="tag red">Soul</span><span class="tag">Valor</span><span class="tag">Fortress</span>
         <div class="label">สกิลที่ควรอัพ</div>
-        <span class="tag gold">เพิ่มประสิทธิภาพ 覚醒</span><span class="tag gold">底力</span><span class="tag gold">เสริม AT Field</span>
+        <span class="tag gold">เพิ่มประสิทธิภาพ Awakening</span><span class="tag gold">底力</span><span class="tag gold">เสริม AT Field</span>
       </div>
       <div class="card">
         <h3>เลอรุช แลมเปอรูจ <span class="jp">ルルーシュ</span></h3>
         <div class="sub">จับคู่กับ แลนเซロット อัลเบียน (Lancelot Albion)</div>
         <p>ยูนิตรอบด้านทั้งยิงและประชิด แนะนำให้ฝึกเร็วเพื่อปลดสกิลพิเศษ</p>
         <div class="label">คำสั่งจิตที่ใช้</div>
-        <span class="tag red">魂</span><span class="tag red">覚醒</span><span class="tag">加速</span><span class="tag">直感</span>
+        <span class="tag red">Soul</span><span class="tag red">Awakening</span><span class="tag">Accelerate</span><span class="tag">Intuition</span>
         <div class="label">สกิลที่ควรอัพ</div>
         <span class="tag gold">เสริมความเสียหาย</span><span class="tag gold">ลด MP คำสั่งจิต</span><span class="tag gold">หลบหลีก</span>
       </div>
@@ -186,7 +233,7 @@
         <div class="sub">จับคู่กับ กurren Lagann</div>
         <p>กurren Lagann มีพลังทำลายสูงมาก ควรอัพสกิลเสริม必殺ให้เต็ม</p>
         <div class="label">คำสั่งจิตที่ใช้</div>
-        <span class="tag red">魂</span><span class="tag red">熱血</span><span class="tag">加速</span><span class="tag">必中</span>
+        <span class="tag red">Soul</span><span class="tag red">Valor</span><span class="tag">Accelerate</span><span class="tag">Sure Hit</span>
         <div class="label">สกิลที่ควรอัพ</div>
         <span class="tag gold">เสริม必殺</span><span class="tag gold">底力</span><span class="tag gold">คืน MP</span>
       </div>
@@ -195,7 +242,7 @@
         <div class="sub">จับคู่กับ ARX-8 อาร์บาเลส / เลเวอテน</div>
         <p>ยูนิตจาก Full Metal Panic! รบได้ทั้งใกล้และไกล เหมาะเป็นกองหนุน</p>
         <div class="label">คำสั่งจิตที่ใช้</div>
-        <span class="tag red">必中</span><span class="tag red">加速</span><span class="tag">魂</span><span class="tag">鉄壁</span>
+        <span class="tag red">Sure Hit</span><span class="tag red">Accelerate</span><span class="tag">Soul</span><span class="tag">Fortress</span>
         <div class="label">สกิลที่ควรอัพ</div>
         <span class="tag gold">เสริมความเสียหาย</span><span class="tag gold">หลบหลีก</span><span class="tag gold">ลด MP คำสั่งจิต</span>
       </div>
@@ -212,16 +259,16 @@
       <p>คำสั่งจิตใช้ MP ของนักบิน ยิ่งอัพสกิล MP สูง ยิ่งใช้ได้บ่อยขึ้น ควรอัพตามลำดับนี้</p>
     </div>
     <div class="spirit-grid">
-      <div class="spirit"><span class="tier">TIER S</span><b>覚醒 (Awakening)</b><span class="cost">MP สูง</span><p>เพิ่มพลังโจมตีและปลดสกิลพิเศษของยูนิตนั้น ๆ — ใช้ก่อนสู้บอสเสมอ</p></div>
-      <div class="spirit"><span class="tier">TIER S</span><b>魂 (Soul)</b><span class="cost">~40</span><p>เพิ่มความเสียหายเป็น 2 เท่า — หัวใจหลักของทีมโจมตี</p></div>
-      <div class="spirit"><span class="tier">TIER A</span><b>熱血 (Valor)</b><span class="cost">~30</span><p>เพิ่มความเสียหายเล็กน้อยแต่ MP ต่ำ ใช้กับยูนิตรองได้บ่อย</p></div>
-      <div class="spirit"><span class="tier">TIER A</span><b>加速 (Accelerate)</b><span class="cost">~20</span><p>เพิ่มความเร็วเคลื่อนที่ — สำคัญกับยูนิตที่ต้องวิ่งเข้าแนวหน้า</p></div>
-      <div class="spirit"><span class="tier">TIER A</span><b>必中 (Sure Hit)</b><span class="cost">~20</span><p>การโจมตีติดแน่นอน ใช้คู่กับยูนิตความแม่นต่ำหรือศัตรูหลบสูง</p></div>
-      <div class="spirit"><span class="tier">TIER B</span><b>不屈 (Iron Will)</b><span class="cost">~30</span><p>ลดความเสียหายที่รับลงครึ่งหนึ่ง — ซื้อเวลาให้แนวหน้า</p></div>
-      <div class="spirit"><span class="tier">TIER B</span><b>鉄壁 (Fortress)</b><span class="cost">~30</span><p>ป้องกันแข็งขึ้นมาก ใช้กับยูนิตที่ต้องยืนรับศึก</p></div>
-      <div class="spirit"><span class="tier">TIER B</span><b>直感 (Intuition)</b><span class="cost">~30</span><p>หลบหลีกและคริติคอลเพิ่ม เหมาะกับนักบินสายหลบ</p></div>
-      <div class="spirit"><span class="tier">TIER C</span><b>信頼 / 補給 (Trust / Supply)</b><span class="cost">~20</span><p>ฟื้น HP และกระสุนให้ đồng đội — ใช้กับยูนิตซポート</p></div>
-      <div class="spirit"><span class="tier">TIER C</span><b>挑発 (Provoke)</b><span class="cost">~20</span><p>ลดขวัญกำลังใจศัตรู ทำให้ศัตรูยิงเบาลง</p></div>
+      <div class="spirit"><span class="tier">TIER S</span><b>Awakening</b><span class="cost">MP สูง</span><p>เพิ่มพลังโจมตีและปลดสกิลพิเศษของยูนิตนั้น ๆ — ใช้ก่อนสู้บอสเสมอ</p></div>
+      <div class="spirit"><span class="tier">TIER S</span><b>Soul</b><span class="cost">~40</span><p>เพิ่มความเสียหายเป็น 2 เท่า — หัวใจหลักของทีมโจมตี</p></div>
+      <div class="spirit"><span class="tier">TIER A</span><b>Valor</b><span class="cost">~30</span><p>เพิ่มความเสียหายเล็กน้อยแต่ MP ต่ำ ใช้กับยูนิตรองได้บ่อย</p></div>
+      <div class="spirit"><span class="tier">TIER A</span><b>Accelerate</b><span class="cost">~20</span><p>เพิ่มความเร็วเคลื่อนที่ — สำคัญกับยูนิตที่ต้องวิ่งเข้าแนวหน้า</p></div>
+      <div class="spirit"><span class="tier">TIER A</span><b>Sure Hit</b><span class="cost">~20</span><p>การโจมตีติดแน่นอน ใช้คู่กับยูนิตความแม่นต่ำหรือศัตรูหลบสูง</p></div>
+      <div class="spirit"><span class="tier">TIER B</span><b>Iron Will</b><span class="cost">~30</span><p>ลดความเสียหายที่รับลงครึ่งหนึ่ง — ซื้อเวลาให้แนวหน้า</p></div>
+      <div class="spirit"><span class="tier">TIER B</span><b>Fortress</b><span class="cost">~30</span><p>ป้องกันแข็งขึ้นมาก ใช้กับยูนิตที่ต้องยืนรับศึก</p></div>
+      <div class="spirit"><span class="tier">TIER B</span><b>Intuition</b><span class="cost">~30</span><p>หลบหลีกและคริติคอลเพิ่ม เหมาะกับนักบินสายหลบ</p></div>
+      <div class="spirit"><span class="tier">TIER C</span><b>Trust / Supply</b><span class="cost">~20</span><p>ฟื้น HP และกระสุนให้ đồng đội — ใช้กับยูนิตซポート</p></div>
+      <div class="spirit"><span class="tier">TIER C</span><b>Provoke</b><span class="cost">~20</span><p>ลดขวัญกำลังใจศัตรู ทำให้ศัตรูยิงเบาลง</p></div>
     </div>
   </div>
 </section>
@@ -231,21 +278,21 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">SECTION 03</div>
-      <h2>สกิลนักบิน (Pilot Skills) ที่ควรอัพก่อน</h2>
-      <p>นอกจากคำสั่งจิต สกิลประจำตัวของนักบินก็สำคัญไม่แพ้กัน — ลำดับแนะนำดังนี้</p>
+      <h2>Pilot Skills — What to Upgrade First</h2>
+      <p>Besides Spirit commands, each pilot's personal skills matter just as much. Here is the recommended upgrade priority:</p>
     </div>
     <div class="table-box">
       <table>
-        <tr><th style="width:60px">ลำดับ</th><th>ประเภทสกิล</th><th>ตัวอย่างสกิล</th><th>ทำไมต้องอัพก่อน</th></tr>
-        <tr><td><b>1</b></td><td>ลด MP คำสั่งจิต</td><td class="muted">精神コマンド消費減 (MP -10%)</td><td>ใช้ 魂 / 覚醒 ได้ถี่ขึ้น — เป็นหัวใจของดาเมจ</td></tr>
-        <tr><td><b>2</b></td><td>เสริมความเสียหาย</td><td class="muted">与ダメージ増加 (+10%)</td><td>เพิ่มดาเมจทุกการโจมตีแบบถาวร</td></tr>
-        <tr><td><b>3</b></td><td>底力 (Guts)</td><td class="muted">เมื่อ HP เหลือน้อย ดาเมจสูงขึ้น</td><td>ยูนิตแนวหน้ามักเหลือ HP น้อย — ดาเมจพุ่งเป็นเท่าตัว</td></tr>
-        <tr><td><b>4</b></td><td>เสริม必殺</td><td class="muted">必殺ダメージ増加</td><td>ช่วงปิดฉากต้องการดาเมจสูงสุด</td></tr>
-        <tr><td><b>5</b></td><td>คืน MP เมื่อโจมตี</td><td class="muted">攻撃時MP回復</td><td>ยิ่งสู้久ยิ่งได้เปรียบ ใช้คำสั่งจิตได้ไม่รู้จบ</td></tr>
-        <tr><td><b>6</b></td><td>หลบหลีก / ลดความเสียหาย</td><td class="muted">回避率アップ / 被ダメージ減少</td><td>เพิ่มอายุการรบของยูนิต</td></tr>
+        <tr><th style="width:60px">Rank</th><th>Skill Type</th><th>Example Skill</th><th>Why Upgrade It First</th></tr>
+        <tr><td><b>1</b></td><td>Reduces Spirit MP cost</td><td class="muted">Spirit Command Discount (MP -10%)</td><td>Lets you spam Soul / Awakening more often — the core of your damage output</td></tr>
+        <tr><td><b>2</b></td><td>Damage boost</td><td class="muted">Damage Dealt +10%</td><td>Permanent damage increase on every attack</td></tr>
+        <tr><td><b>3</b></td><td>Guts</td><td class="muted">The lower your HP, the higher your damage</td><td>Frontline units often run low on HP — damage skyrockets</td></tr>
+        <tr><td><b>4</b></td><td>Special Attack boost</td><td class="muted">Special Attack Damage Up</td><td>Endgame boss fights demand maximum burst damage</td></tr>
+        <tr><td><b>5</b></td><td>Recover MP when attacking</td><td class="muted">MP Restore on Attack</td><td>The longer the fight, the bigger the advantage — Spirits never run out</td></tr>
+        <tr><td><b>6</b></td><td>Evasion / Damage reduction</td><td class="muted">Evasion Up / Damage Taken Down</td><td>Keeps your units alive longer in sustained fights</td></tr>
       </table>
     </div>
-    <div class="note">💡 <b>ทิป:</b> อย่าลืมอัพสกิลของ <b>นักบินซポート</b> ด้วย เช่น ลด MP ของ 信頼 / 補給 จะช่วยให้ทีมไม่ขาดแคลน HP และกระสุนทั้งแมพ</div>
+    <div class="note">💡 <b>Tip:</b> Don't forget to upgrade your <b>support pilots</b> too — lowering the MP cost of Trust / Supply keeps the whole team healed and stocked with ammo throughout the map</div>
   </div>
 </section>
 
@@ -255,13 +302,13 @@
     <div class="sec-head">
       <div class="kicker">SECTION 04</div>
       <h2>🏆 Top 15 หุ่นยนต์ยอดนิยมใน Super Robot Wars 30</h2>
-      <p>จัดอันดับจากความนิยมของผู้เล่น รวมกับศักยภาพในการ Clear เก 여행 (ดาเมจ ความทน และความอเนกประสงค์)</p>
+      <p>จัดอันดับจากความนิยมของผู้เล่น รวมกับศักยภาพในการ Clear เกม (ดาเมจ ความทน และความอเนกประสงค์)</p>
     </div>
     <div class="top15">
       <div class="rank-card"><div class="rank-num">1</div><div><h3>Hi-ν Gundam</h3><div class="series">Mobile Suit Gundam: Char's Counterattack</div><p>ฟันเนลยิงได้หลายรอบต่อเทิร์น + ดาเมจสูงที่สุดในเกม — เป็นยูนิตหลักที่ทุกคนฝึก</p></div></div>
       <div class="rank-card"><div class="rank-num">2</div><div><h3>Nu Gundam</h3><div class="series">Char's Counterattack</div><p>ฟันเนลครบเครื่อง บาลานซ์ดีทั้งรุกและรับ เหมาะกับอามุโระโดยเฉพาะ</p></div></div>
       <div class="rank-card"><div class="rank-num">3</div><div><h3>Gundam Barbatos Lupus Rex</h3><div class="series">Mobile Suit Gundam: Iron-Blooded Orphans</div><p>ดาเมจประชิดสูงมาก มีโหมดพิเศษติดตัว ใช้งานง่ายและแรง</p></div></div>
-      <div class="rank-card"><div class="rank-num">4</div><div><h3>EVA Unit-01</h3><div class="series">Neon Genesis Evangelion</div><p>AT Field ป้องกันแน่น ใช้ 覚醒 + 魂 แล้วดาเมจโหดร้าย เป็นตัวเลือกแนวหน้าที่ดีที่สุด</p></div></div>
+      <div class="rank-card"><div class="rank-num">4</div><div><h3>EVA Unit-01</h3><div class="series">Neon Genesis Evangelion</div><p>AT Field ป้องกันแน่น ใช้ Awakening + Soul แล้วดาเมจโหดร้าย เป็นตัวเลือกแนวหน้าที่ดีที่สุด</p></div></div>
       <div class="rank-card"><div class="rank-num">5</div><div><h3>Lancelot Albion</h3><div class="series">Code Geass</div><p>รอบด้านทั้งยิงไกลและประชิด มีระบบพิเศษติดตัว — ตัวหลักของเลอรุชที่ฝึกแล้วแข็งมาก</p></div></div>
       <div class="rank-card"><div class="rank-num">6</div><div><h3>Gurren Lagann</h3><div class="series">Tengen Toppa Gurren Lagann</div><p>必殺 Giga Drill Breaker แรงทะลุทุกอย่าง เมื่ออัพสกิลครบคือกำลังหลักของทีม</p></div></div>
       <div class="rank-card"><div class="rank-num">7</div><div><h3>Shin Getter Robo</h3><div class="series">Shin Getter Robo</div><p>เก็ตเตอร์ดราก้อนยิงไกลและแรงมาก เหมาะกับเรียว นางาเระ</p></div></div>
